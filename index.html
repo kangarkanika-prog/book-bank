@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Community Book Bank</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo"><i class="fas fa-book-open"></i> Book<span>Bank</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#books">Browse</a></li>
+            <li><a href="#donate">Donate</a></li>
+            <li><a href="login.html" class="btn-login">Login</a></li>
+        </ul>
+        <div class="menu-toggle"><i class="fas fa-bars"></i></div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="home" class="hero">
+        <div class="hero-content">
+            <h1>Share Knowledge, Grow Together</h1>
+            <p>Borrow books from your neighbors or donate your old favorites.</p>
+            <form class="search-bar">
+                <input type="text" id="searchInput" placeholder="Search by title, author, or genre...">
+                <button type="button" id="searchBtn"><i class="fas fa-search"></i></button>
+            </form>
+        </div>
+    </header>
+
+    <!-- Categories -->
+    <section class="categories">
+        <button class="active" data-category="All">All</button>
+        <button data-category="Fiction">Fiction</button>
+        <button data-category="Science">Science</button>
+        <button data-category="History">History</button>
+        <button data-category="Education">Education</button>
+    </section>
+
+    <!-- Book Grid -->
+    <section id="books" class="book-container">
+        <h2>Available Books</h2>
+        <div class="book-grid" id="bookGrid">
+            <!-- Books will be inserted here by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2023 Book Bank Project.</p>
+    </footer>
+
+    <!-- MODAL (Popup) -->
+    <div id="requestModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2>Confirm Borrowing</h2>
+            <div class="modal-body">
+                <p><strong>Book:</strong> <span id="modalBookTitle"></span></p>
+                <p><strong>Author:</strong> <span id="modalBookAuthor"></span></p>
+                <p><strong>Location:</strong> <span id="modalBookLocation"></span></p>
+                <hr>
+                <p>By confirming, you agree to pick up this book within 24 hours.</p>
+            </div>
+            <div class="modal-actions">
+                <button id="confirmBorrowBtn" class="btn-borrow">Confirm Request</button>
+                <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>

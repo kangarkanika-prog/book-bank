@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Book Bank</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-color: #2c3e50;
+            --accent-color: #e67e22;
+            --bg-color: #ecf0f1;
+            --white: #ffffff;
+            --text-dark: #333;
+            --text-light: #7f8c8d;
+            --success: #27ae60;
+            --danger: #c0392b;
+            --shadow: 0 4px 6px rgba(0,0,0,0.05);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+        body { background-color: var(--bg-color); color: var(--text-dark); }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--white);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-user {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            text-align: right;
+        }
+
+        .user-info span {
+            display: block;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--primary-color);
+        }
+
+        .user-info small {
+            color: var(--text-light);
+            font-size: 0.8rem;
+        }
+
+        .btn-logout {
+            background: transparent;
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-logout:hover {
+            background: var(--danger);
+            color: white;
+        }
+
+        /* --- MAIN CONTAINER --- */
+        .container {
+            padding: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* --- WELCOME BANNER --- */
+        .welcome-banner {
+            background: linear-gradient(135deg, var(--primary-color), #34495e);
+            color: white;
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: var(--shadow);
+        }
+
+        .welcome-banner h1 { font-size: 2rem; margin-bottom: 0.5rem; }
+        .welcome-banner p { opacity: 0.9; font-size: 1rem; }
+        .welcome-banner i { font-size: 5rem; opacity: 0.2; }
+
+        /* --- STATS GRID --- */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transition: transform 0.2s;
+        }
+
+        .stat-card:hover { transform: translateY(-3px); }
+
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+        }
+
+        .icon-blue { background: #e3f2fd; color: #2196f3; }
+        .icon-orange { background: #fff3e0; color: #ff9800; }
+        .icon-green { background: #e8f5e9; color: #4caf50; }
+
+        .stat-info h3 { font-size: 1.8rem; margin-bottom: 5px; color: var(--primary-color); }
+        .stat-info p { color: var(--text-light); font-size: 0.9rem; }
+
+        /* --- CONTENT GRID --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .card-header h3 { color: var(--primary-color); font-size: 1.2rem; }
+        .card-header a { color: var(--accent-color); text-decoration: none; font-size: 0.9rem; font-weight: 500; }
+
+        /* --- TABLE STYLES --- */
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; color: var(--text-light); font-weight: 500; padding: 12px; border-bottom: 2px solid #f0f0f0; font-size: 0.9rem; }
+        td { padding: 15px 12px; border-bottom: 1px solid #f0f0f0; font-size: 0.95rem; }
+        tr:last-child td { border-bottom: none; }
+
+        .status-badge {
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .status-active { background: #e8f5e9; color: var(--success); }
+        .status-due { background: #fff3e0; color: #f39c12; }
+
+        .btn-return {
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        .btn-return:hover { background: #34495e; }
+
+        /* --- SEARCH BOX --- */
+        .search-box {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        .search-box input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            outline: none;
+        }
+        .search-box input:focus { border-color: var(--primary-color); }
+        .btn-search {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            padding: 0 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .content-grid { grid-template-columns: 1fr; }
+            .welcome-banner { flex-direction: column; text-align: center; gap: 15px; }
+            .nav-user { display: none; } /* Hide user details on mobile for simplicity */
+            .navbar { justify-content: center; }
+            .nav-brand { margin: 0 auto; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-book-open"></i> Book Bank
+        </div>
+        <div class="nav-user">
+            <div class="user-info">
+                <span id="displayName">John Doe</span>
+                <small id="displayId">ID: STU2023001</small>
+            </div>
+            <button class="btn-logout" onclick="logout()">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="container">
+        
+        <!-- Welcome Banner -->
+        <div class="welcome-banner">
+            <div>
+                <h1>Welcome back, <span id="welcomeName">John</span>!</h1>
+                <p>You have 3 books currently borrowed. Keep reading!</p>
+            </div>
+            <i class="fas fa-graduation-cap"></i>
+        </div>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon icon-blue"><i class="fas fa-book"></i></div>
+                <div class="stat-info">
+                    <h3>0</h3>
+                    <p>Books Borrowed</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-orange"><i class="fas fa-calendar-alt"></i></div>
+                <div class="stat-info">
+                <h3>not set</h3>
+                    <p>Next Due Date</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon icon-green"><i class="fas fa-wallet"></i></div>
+                <div class="stat-info">
+                    <h3>$0.00</h3>
+                    <p>Outstanding Fines</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="content-grid">
+            <!-- My Books Table -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Currently Borrowed</h3>
+                    <a href="#">View All History</a>
+                </div>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Book Title</th>
+                            <th>Author</th>
+                            <th>Due Date</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            
+                        </tr>
+                        <tr>
+                            
+                        </tr>
+                        <tr>
+                            
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Search / Quick Actions -->
+            <div class="card">
+                <div class="card-header">
+                    <h3>Find Books</h3>
+                </div>
+                <div class="search-box">
+                    <input type="text" placeholder="Search title or author...">
+                    <button class="btn-search"><i class="fas fa-search"></i></button>
+                </div>
+                
+                <div style="margin-top: 20px;">
+                    <h4 style="margin-bottom: 10px; color: var(--primary-color);">Quick Actions</h4>
+                    <ul style="list-style: none; padding-left: 0;">
+                        <li style="margin-bottom: 10px;">
+                            <a href="#" style="color: var(--text-light); text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-plus-circle" style="color: var(--accent-color);"></i> Request New Book
+                            </a>
+                        </li>
+                        <li style="margin-bottom: 10px;">
+                            <a href="#" style="color: var(--text-light); text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-history" style="color: var(--primary-color);"></i> Borrow History
+                            </a>
+                        </li>
+                        <li>
+                            <a href="#" style="color: var(--text-light); text-decoration: none; display: flex; align-items: center; gap: 10px;">
+                                <i class="fas fa-question-circle" style="color: var(--text-light);"></i> Help Center
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT -->
+    <script>
+        // Simulate Logout Functionality
+        function logout() {
+            if(confirm("Are you sure you want to logout?")) {
+                // In a real app, this would redirect to login.html
+                // For this demo, we just reload the page or alert
+                alert("You have been logged out successfully.");
+                window.location.reload(); 
+            }
+        }
+
+        // Simulate Return Button Click
+        const returnButtons = document.querySelectorAll('.btn-return');
+        returnButtons.forEach(btn => {
+            btn.addEventListener('click', function() {
+                const row = this.closest('tr');
+                const title = row.cells[0].innerText;
+                if(confirm(`Return "${title}"?`)) {
+                    // Visual feedback
+                    this.parentElement.parentElement.style.opacity = '0.5';
+                    this.parentElement.parentElement.style.textDecoration = 'line-through';
+                    alert(`"${title}" has been returned successfully.`);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
